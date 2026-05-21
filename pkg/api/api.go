@@ -4,12 +4,13 @@ import (
 	"net/http"
 )
 
+
 func Init() {
 	http.HandleFunc("/api/nextdate", nextDateHandler)
-	http.HandleFunc("/api/signin", signinHandler)
 	http.HandleFunc("/api/task", authMiddleware(taskHandler))
 	http.HandleFunc("/api/task/done", authMiddleware(doneTaskHandler))
 	http.HandleFunc("/api/tasks", authMiddleware(tasksHandler))
+	http.HandleFunc("/api/signin", signinHandler)
 }
 
 func taskHandler(w http.ResponseWriter, r *http.Request) {
@@ -23,6 +24,6 @@ func taskHandler(w http.ResponseWriter, r *http.Request) {
 	case http.MethodDelete:
 		deleteTaskHandler(w, r)
 	default:
-		writeJSON(w, map[string]string{"error": "Метод не поддерживается"})
+		writeJSON(w, http.StatusMethodNotAllowed, map[string]string{"error": "Метод не поддерживается"})
 	}
 }

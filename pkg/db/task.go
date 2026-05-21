@@ -4,6 +4,7 @@ import (
 	"database/sql"
 	"fmt"
 	"time"
+	"errors"
 )
 
 
@@ -32,9 +33,9 @@ func GetTask(id string) (*Task, error) {
 	err := DB.QueryRow(`SELECT id, date, title, comment, repeat FROM scheduler WHERE id = ?`, id).
 		Scan(&task.ID, &task.Date, &task.Title, &task.Comment, &task.Repeat)
 	if err != nil {
-		if err == sql.ErrNoRows {
-			return nil, fmt.Errorf("задача не найдена")
-		}
+	if errors.Is(err, sql.ErrNoRows) {
+		return nil, fmt.Errorf("задача не найдена")
+	}
 		return nil, err
 	}
 	return &task, nil

@@ -50,13 +50,13 @@ func nextDateHandler(w http.ResponseWriter, r *http.Request) {
 		var err error
 		now, err = time.Parse(DateFormat, nowStr)
 		if err != nil {
-			http.Error(w, "некорректная дата now", http.StatusBadRequest)
+			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "некорректная дата now"})
 			return
 		}
 	}
 	next, err := NextDate(now, dateStr, repeat)
 	if err != nil {
-		http.Error(w, err.Error(), http.StatusBadRequest)
+		writeJSON(w, http.StatusBadRequest, map[string]string{"error": err.Error()})
 		return
 	}
 	w.Header().Set("Content-Type", "text/plain")
